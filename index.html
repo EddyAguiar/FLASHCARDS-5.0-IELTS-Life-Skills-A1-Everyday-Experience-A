@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>IELTS Life Skills A1 · Simulador de Exame 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f5f9fe;
+            color: #0a2b3e;
+            padding: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark { background: #1a2634; color: #e8edf3; }
+        body.dark .card, body.dark .exam-area, body.dark .feedback-box { background: #2a3647; border-color: #3e5066; color: #e8edf3; }
+        body.dark .card-header { background: #1f2b3a; }
+        body.dark .example-box { background: #1f2b3a; }
+
+        .header { text-align: center; margin-bottom: 24px; }
+        h1 { font-size: 2.2rem; color: #0a2b3e; border-bottom: 4px solid #1e7e6c; display: inline-block; padding-bottom: 6px; }
+        body.dark h1 { color: #d6e4f0; border-bottom-color: #3a9e8a; }
+        .sub { color: #2c3e66; margin-bottom: 20px; font-weight: 500; }
+
+        .menu {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+            margin: 20px 0 30px; background: #e8edf5; padding: 12px; border-radius: 60px;
+        }
+        body.dark .menu { background: #2a3a4a; }
+        .menu button {
+            background: transparent; border: none; padding: 8px 18px;
+            border-radius: 40px; font-weight: 600; font-size: 0.9rem;
+            color: #0a2b3e; cursor: pointer; transition: 0.2s;
+        }
+        body.dark .menu button { color: #d6e4f0; }
+        .menu button.active, .menu button:hover { background: #1e7e6c; color: white; }
+        .menu button.active { box-shadow: 0 4px 10px rgba(30,126,108,0.3); }
+
+        .card {
+            background: white; border-radius: 28px; padding: 24px;
+            margin: 20px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            border-left: 6px solid #1e7e6c;
+        }
+        .card-header { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .btn {
+            padding: 12px 28px; border: none; border-radius: 50px;
+            font-weight: 700; cursor: pointer; transition: 0.2s;
+            font-size: 0.95rem; margin: 4px;
+        }
+        .btn-primary { background: #1e7e6c; color: white; }
+        .btn-primary:hover { background: #0e5e4f; transform: scale(0.97); }
+        .btn-secondary { background: #2c3e66; color: white; }
+        .btn-secondary:hover { background: #1f2c4b; }
+        .btn-danger { background: #b03a3a; color: white; }
+        .btn-danger:hover { background: #8a2a2a; }
+
+        .hidden { display: none; }
+        .progress-bar { height: 8px; background: #e2e8f0; border-radius: 12px; margin: 16px 0; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: #1e7e6c; transition: width 0.5s; }
+
+        .recorder-box { background: #f0f4fa; padding: 20px; border-radius: 24px; margin: 16px 0; text-align: center; }
+        body.dark .recorder-box { background: #1f2b3a; }
+        #waveform { display: flex; justify-content: center; gap: 3px; height: 40px; align-items: center; margin: 10px 0; }
+        .bar { width: 4px; background: #1e7e6c; border-radius: 4px; transition: height 0.2s; }
+
+        .listening-options { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+        .listening-options label { background: #f0f4fa; padding: 12px 18px; border-radius: 16px; cursor: pointer; transition: 0.2s; border: 2px solid transparent; }
+        .listening-options label:hover { background: #dce6f2; }
+        .listening-options input[type="radio"] { margin-right: 12px; accent-color: #1e7e6c; }
+
+        .feedback-box { background: #f8fafc; border-radius: 20px; padding: 20px; margin-top: 24px; border: 1px solid #e2e8f0; }
+        .badge { display: inline-block; padding: 6px 16px; border-radius: 40px; font-weight: 700; margin: 4px 8px 4px 0; background: #eef2ff; }
+
+        footer { text-align: center; margin-top: 50px; color: #777; border-top: 1px solid #dce3ec; padding-top: 24px; }
+        body.dark footer { border-color: #3e5066; color: #aab9cc; }
+
+        .timer-box { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; background: #eef2ff; padding: 12px 24px; border-radius: 60px; justify-content: center; }
+        .timer-box span { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🎙️ IELTS Life Skills A1 · 2026</h1>
+    <div class="sub">Simulador completo · Foco em Listening & Speaking</div>
+    <button class="btn btn-secondary" onclick="document.body.classList.toggle('dark')">🌙 Modo Escuro</button>
+</div>
+
+<!-- MENU PRINCIPAL -->
+<div class="menu" id="mainMenu">
+    <button class="active" data-section="inicio">🏠 Início</button>
+    <button data-section="estrutura">📝 Estrutura</button>
+    <button data-section="cronometro">⏱ Cronômetro</button>
+    <button data-section="speaking">🎤 Speaking</button>
+    <button data-section="listening">👂 Listening</button>
+    <button data-section="simulado">📊 Simulado</button>
+    <button data-section="resultado">🏆 Resultado</button>
+    <button data-section="dicas">💡 Dicas</button>
+    <button onclick="location.reload()">🔄 Reiniciar</button>
+</div>
+
+<!-- SEÇÕES -->
+<div id="section-inicio" class="section-content">
+    <div class="card">
+        <div class="card-header">🏠 Bem-vindo ao Simulador IELTS Life Skills A1</div>
+        <p>Este simulador reproduz o formato oficial do exame IELTS for UKVI Life Skills A1, conforme descrito no site da IELTS. O teste dura cerca de <strong>20 minutos</strong> e avalia suas habilidades de <strong>Listening e Speaking</strong> em situações cotidianas.</p>
+        <div class="grid-2" style="margin-top:20px;">
+            <div class="card" style="border-left-color:#2c7da0;"><strong>📌 Tópicos</strong><br>Família, compras, trabalho, saúde, lazer, transporte, clima, etc.</div>
+            <div class="card" style="border-left-color:#0b3b60;"><strong>🎯 Tarefas</strong><br>Descrever, opinar, dar informações, concordar/discordar, sugerir, etc.</div>
+        </div>
+    </div>
+</div>
+
+<div id="section-estrutura" class="section-content hidden">
+    <div class="card">
+        <div class="card-header">📝 Estrutura Oficial do Exame</div>
+        <ul>
+            <li><strong>Duração:</strong> Aproximadamente 20 minutos</li>
+            <li><strong>Formato:</strong> 1 examinador + 2 candidatos</li>
+            <li><strong>Nível:</strong> CEFR A1 (família de pessoa estabelecida no UK)</li>
+            <li><strong>Habilidades:</strong> Listening e Speaking</li>
+            <li><strong>Tópicos:</strong> detalhes pessoais, família, compras, trabalho, saúde, lazer, educação, transporte, moradia, clima</li>
+            <li><strong>Tarefas típicas:</strong> descrever, dar opinião, dar informação pessoal, expressar preferência, comentar, perguntar, concordar/discordar, explicar, decidir, sugerir, selecionar</li>
+        </ul>
+    </div>
+</div>
+
+<div id="section-cronometro" class="section-content hidden">
+    <div class="card">
+        <div class="card-header">⏱ Cronômetro Oficial (20 min)</div>
+        <div class="timer-box">
+            <span id="timerDisplay">20:00</span>
+            <button class="btn btn-primary" onclick="startTimer()">▶ Iniciar</button>
+            <button class="btn btn-secondary" onclick="pauseTimer()">⏸ Pausar</button>
+            <button class="btn btn-secondary" onclick="resetTimer()">⏹ Reset</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="timerProgress"></div></div>
+        <p id="timerStatus">Pronto</p>
+    </div>
+</div>
+
+<div id="section-speaking" class="section-content hidden">
+    <div class="card">
+        <div class="card-header">🎤 Speaking Practice com Gravador</div>
+        <div id="speakingPrompt" style="background:#f0f4fa;padding:16px;border-radius:20px;margin-bottom:16px;">
+            <p><strong>Pergunta:</strong> <span id="speakingQuestion">Clique em "Nova Pergunta"</span></p>
+        </div>
+        <textarea id="speakingAnswer" placeholder="Escreva sua resposta aqui..." rows="4" style="width:100%;padding:12px;border-radius:16px;border:2px solid #dce3ec;font-family:inherit;"></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;">
+            <button class="btn btn-primary" onclick="generateSpeaking()">🔄 Nova Pergunta</button>
+            <button class="btn btn-secondary" onclick="evaluateSpeaking()">📊 Avaliar Resposta</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('speakingAnswer').value=''">🗑️ Limpar</button>
+        </div>
+
+        <!-- Gravador de voz -->
+        <div class="recorder-box">
+            <p><strong>🎙️ Grave sua resposta em áudio</strong></p>
+            <div id="waveform"></div>
+            <div>
+                <button class="btn btn-primary" id="recordBtn" onclick="toggleRecording()">⏺ Iniciar Gravação</button>
+                <button class="btn btn-secondary" id="playBtn" onclick="playRecording()" disabled>▶ Ouvir</button>
+                <button class="btn btn-danger" onclick="clearRecording()">🗑️ Remover Áudio</button>
+            </div>
+            <p id="recordingStatus" style="margin-top:8px;font-size:0.9rem;">Clique em iniciar para gravar (máx. 2 min)</p>
+        </div>
+
+        <div id="speakingFeedback" class="feedback-box hidden"></div>
+    </div>
+</div>
+
+<div id="section-listening" class="section-content hidden">
+    <div class="card">
+        <div class="card-header">👂 Listening Skills Test</div>
+        <p>Ouça a frase ou diálogo e responda às perguntas.</p>
+        <div id="listeningArea">
+            <div style="background:#eef2ff;padding:16px;border-radius:20px;margin:16px 0;">
+                <p><strong>🔊 Áudio simulado:</strong> <span id="listeningAudioText">"My name is Anna. I live in London. I work as a nurse. I usually take the bus to work."</span></p>
+                <button class="btn btn-secondary" onclick="simulateAudioPlay()">▶ Simular áudio</button>
+            </div>
+            <div id="listeningQuestion">
+                <p><strong>Pergunta 1:</strong> What is Anna's job?</p>
+                <div class="listening-options">
+                    <label><input type="radio" name="l1" value="teacher"> Teacher</label>
+                    <label><input type="radio" name="l1" value="nurse"> Nurse</label>
+                    <label><input type="radio" name="l1" value="driver"> Driver</label>
+                </div>
+                <p><strong>Pergunta 2:</strong> How does Anna usually go to work?</p>
+                <div class="listening-options">
+                    <label><input type="radio" name="l2" value="car"> By car</label>
+                    <label><input type="radio" name="l2" value="bus"> By bus</label>
+                    <label><input type="radio" name="l2" value="train"> By train</label>
+                </div>
+                <button class="btn btn-primary" onclick="checkListening()">✅ Verificar Respostas</button>
+            </div>
+            <div id="listeningFeedback" class="feedback-box hidden"></div>
+        </div>
+    </div>
+</div>
+
+<div id="section-simulado" class="section-content hidden">
+    <div class="card">
+        <div class="card-header">📊 Simulado Completo</div>
+        <p>Responda a 8 perguntas que combinam Speaking e Listening, simulando o exame real.</p>
+        <button class="btn btn-primary" onclick="startFullSimulado()">▶ Iniciar Simulado</button>
+        <div id="simuladoContainer" style="margin-top:20px;"></div>
+        <div id="simuladoResultado" class="feedback-box hidden"></div>
+    </div>
+</div>
+
+<div id="section-resultado" class="section-content hidden">
+    <div class="card">
+        <div class="card-header">🏆 Resultado Final</div>
+        <div id="resultadoFinal">Complete o simulado para ver seu desempenho detalhado.</div>
+    </div>
+</div>
+
+<div id="section-dicas" class="section-content hidden">
+    <div class="card">
+        <div class="card-header">💡 Dicas para Aprovação</div>
+        <ul>
+            <li>✔️ <strong>Ouça atentamente</strong> o examinador e o outro candidato.</li>
+            <li>✔️ <strong>Fale de forma clara</strong> e em volume adequado.</li>
+            <li>✔️ <strong>Desenvolva suas respostas</strong> com 2-3 frases.</li>
+            <li>✔️ <strong>Use conectores</strong> simples: "well", "actually", "you know".</li>
+            <li>✔️ <strong>Faça perguntas</strong> ao colega: "What do you think?"</li>
+            <li>✔️ <strong>Peça repetição</strong> se necessário: "Could you repeat that?"</li>
+            <li>✔️ <strong>Mostre interesse</strong> na conversa com expressões faciais e gestos.</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    IELTS Life Skills A1 · Simulador 2026 · Baseado no formato oficial IELTS for UKVI<br>
+    <span class="copyright">© English VClass • Edson D'Aguiar</span>
+    • Agende Aulas <a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+</footer>
+
+<script>
+    // ===== DADOS GLOBAIS =====
+    const speakingQuestions = [
+        "Let's talk about your family. How many people are in your family?",
+        "What do you do in your free time?",
+        "Tell me about your job or studies.",
+        "Do you like shopping? Where do you usually go?",
+        "What's the weather like in your city?",
+        "How do you usually travel to work or school?",
+        "What do you like to eat for breakfast?",
+        "Describe your best friend.",
+        "What are your hobbies?",
+        "Do you enjoy watching movies? Why?"
+    ];
+
+    const listeningData = [
+        { audio: "My name is Anna. I live in London. I work as a nurse. I usually take the bus to work.", 
+          q1: "What is Anna's job?", a1: "nurse",
+          q2: "How does Anna usually go to work?", a2: "bus" },
+        { audio: "Hi, I'm Carlos. I'm from Brazil. I'm a teacher. I love cooking on weekends.",
+          q1: "Where is Carlos from?", a1: "brazil",
+          q2: "What does Carlos love to do on weekends?", a2: "cooking" }
+    ];
+    let currentListening = 0;
+
+    // ===== MENU =====
+    document.querySelectorAll('#mainMenu button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#mainMenu button').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const section = this.dataset.section;
+            document.querySelectorAll('.section-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('section-' + section);
+            if (target) target.classList.remove('hidden');
+            if (section === 'listening') loadListening();
+        });
+    });
+    // Inicial
+    document.querySelector('#mainMenu button[data-section="inicio"]').click();
+
+    // ===== CRONÔMETRO =====
+    let timerInterval = null, timerSeconds = 1200, timerRunning = false;
+    function startTimer() {
+        if (timerRunning) return;
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+            timerSeconds--;
+            updateTimerDisplay();
+            if (timerSeconds <= 0) { clearInterval(timerInterval); timerRunning = false; alert('⏰ Tempo esgotado!'); }
+        }, 1000);
+    }
+    function pauseTimer() { clearInterval(timerInterval); timerRunning = false; }
+    function resetTimer() { clearInterval(timerInterval); timerRunning = false; timerSeconds = 1200; updateTimerDisplay(); }
+    function updateTimerDisplay() {
+        const mins = Math.floor(timerSeconds / 60), secs = timerSeconds % 60;
+        document.getElementById('timerDisplay').textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+        const pct = ((1200 - timerSeconds) / 1200) * 100;
+        document.getElementById('timerProgress').style.width = Math.min(100, pct) + '%';
+        if (timerSeconds < 120) document.getElementById('timerDisplay').style.color = '#c0392b';
+        else document.getElementById('timerDisplay').style.color = '#0a2b3e';
+    }
+
+    // ===== SPEAKING =====
+    function generateSpeaking() {
+        const q = speakingQuestions[Math.floor(Math.random() * speakingQuestions.length)];
+        document.getElementById('speakingQuestion').textContent = q;
+        document.getElementById('speakingFeedback').classList.add('hidden');
+    }
+    function evaluateSpeaking() {
+        const answer = document.getElementById('speakingAnswer').value.trim();
+        if (!answer) { alert('Escreva sua resposta primeiro.'); return; }
+        const words = answer.split(/\s+/).length;
+        let band = 5, msg = '';
+        if (words >= 30) band = 6.5;
+        if (words >= 50) band = 7.5;
+        if (words >= 80) band = 8.5;
+        if (band >= 7) msg = '✅ Boa fluência e desenvolvimento. Continue praticando entonação.';
+        else msg = '📖 Tente expandir suas respostas com exemplos e conectivos.';
+        const fb = document.getElementById('speakingFeedback');
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<div class="badge" style="background:#1e7e6c20;">📊 Banda estimada: ${band.toFixed(1)} (${words} palavras)</div><p>${msg}</p>`;
+        fb.scrollIntoView({behavior:'smooth'});
+    }
+
+    // ===== GRAVADOR DE VOZ =====
+    let mediaRecorder, audioChunks = [], isRecording = false, audioURL = null;
+    const recordBtn = document.getElementById('recordBtn');
+    const playBtn = document.getElementById('playBtn');
+    const statusP = document.getElementById('recordingStatus');
+
+    function toggleRecording() {
+        if (isRecording) { stopRecording(); return; }
+        startRecording();
+    }
+    function startRecording() {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(audioChunks, { type: 'audio/wav' });
+                audioURL = URL.createObjectURL(blob);
+                playBtn.disabled = false;
+                statusP.textContent = '✅ Gravação concluída. Clique em "Ouvir" para reproduzir.';
+                isRecording = false;
+                recordBtn.textContent = '⏺ Iniciar Gravação';
+                // animação visual
+                document.getElementById('waveform').innerHTML = '';
+            };
+            mediaRecorder.start();
+            isRecording = true;
+            recordBtn.textContent = '⏹ Parar Gravação';
+            statusP.textContent = '🔴 Gravando... (máx 2 min)';
+            playBtn.disabled = true;
+            // animação de onda
+            animateWave();
+            setTimeout(() => { if (isRecording) stopRecording(); }, 120000);
+        }).catch(err => { alert('Permita o acesso ao microfone para gravar.'); });
+    }
+    function stopRecording() {
+        if (mediaRecorder && isRecording) { mediaRecorder.stop(); isRecording = false; recordBtn.textContent = '⏺ Iniciar Gravação'; }
+    }
+    function playRecording() {
+        if (audioURL) { new Audio(audioURL).play(); statusP.textContent = '▶ Reproduzindo...'; setTimeout(() => statusP.textContent = '✅ Gravação disponível', 2000); }
+    }
+    function clearRecording() {
+        audioURL = null; audioChunks = []; playBtn.disabled = true;
+        statusP.textContent = 'Áudio removido. Grave novamente.';
+        document.getElementById('waveform').innerHTML = '';
+    }
+    function animateWave() {
+        const container = document.getElementById('waveform');
+        container.innerHTML = '';
+        for (let i = 0; i < 20; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.style.height = Math.random() * 30 + 10 + 'px';
+            container.appendChild(bar);
+        }
+        if (isRecording) setTimeout(animateWave, 300);
+    }
+
+    // ===== LISTENING =====
+    function loadListening() {
+        const data = listeningData[currentListening];
+        document.getElementById('listeningAudioText').textContent = data.audio;
+        document.getElementById('listeningQuestion').innerHTML = `
+            <p><strong>Pergunta 1:</strong> ${data.q1}</p>
+            <div class="listening-options">
+                <label><input type="radio" name="l1" value="teacher"> Teacher</label>
+                <label><input type="radio" name="l1" value="nurse"> Nurse</label>
+                <label><input type="radio" name="l1" value="driver"> Driver</label>
+            </div>
+            <p><strong>Pergunta 2:</strong> ${data.q2}</p>
+            <div class="listening-options">
+                <label><input type="radio" name="l2" value="car"> By car</label>
+                <label><input type="radio" name="l2" value="bus"> By bus</label>
+                <label><input type="radio" name="l2" value="train"> By train</label>
+            </div>
+            <button class="btn btn-primary" onclick="checkListening()">✅ Verificar Respostas</button>
+        `;
+        document.getElementById('listeningFeedback').classList.add('hidden');
+    }
+    function simulateAudioPlay() {
+        alert('🔊 Áudio simulado: "' + listeningData[currentListening].audio + '"');
+    }
+    function checkListening() {
+        const data = listeningData[currentListening];
+        const ans1 = document.querySelector('input[name="l1"]:checked');
+        const ans2 = document.querySelector('input[name="l2"]:checked');
+        let correct = 0;
+        let fb = document.getElementById('listeningFeedback');
+        fb.classList.remove('hidden');
+        let html = '<strong>Resultado:</strong><br>';
+        if (ans1) { if (ans1.value === data.a1) { correct++; html += '✅ Pergunta 1 correta.<br>'; } else html += '❌ Pergunta 1 incorreta. Resposta correta: ' + data.a1 + '<br>'; }
+        else html += '❌ Pergunta 1 não respondida.<br>';
+        if (ans2) { if (ans2.value === data.a2) { correct++; html += '✅ Pergunta 2 correta.<br>'; } else html += '❌ Pergunta 2 incorreta. Resposta correta: ' + data.a2 + '<br>'; }
+        else html += '❌ Pergunta 2 não respondida.<br>';
+        html += `<p><strong>Acertos: ${correct}/2</strong></p>`;
+        fb.innerHTML = html;
+    }
+
+    // ===== SIMULADO COMPLETO =====
+    let simuladoData = [];
+    let simuladoIndex = 0;
+    let simuladoScore = 0;
+    function startFullSimulado() {
+        simuladoData = [
+            { type: 'speaking', q: 'Tell me about your family.' },
+            { type: 'listening', q: 'Anna works as a nurse. How does she go to work?', a: 'bus' },
+            { type: 'speaking', q: 'What do you like to do on weekends?' },
+            { type: 'listening', q: 'Carlos is from Brazil. What does he love to do?', a: 'cooking' },
+            { type: 'speaking', q: 'Describe your favorite food.' },
+            { type: 'speaking', q: 'Do you prefer to travel by car or by train? Why?' },
+            { type: 'listening', q: 'What is Anna\'s job?', a: 'nurse' },
+            { type: 'speaking', q: 'What\'s the weather like in your country?' }
+        ];
+        simuladoIndex = 0; simuladoScore = 0;
+        document.getElementById('simuladoResultado').classList.add('hidden');
+        document.getElementById('simuladoContainer').innerHTML = '<p>📝 Simulado iniciado. Responda às perguntas uma a uma.</p>';
+        nextSimuladoQuestion();
+    }
+    function nextSimuladoQuestion() {
+        if (simuladoIndex >= simuladoData.length) {
+            finishSimulado();
+            return;
+        }
+        const item = simuladoData[simuladoIndex];
+        let html = `<div class="card" style="border-left-color:#2c7da0;"><p><strong>${simuladoIndex+1}/${simuladoData.length}</strong> - `;
+        if (item.type === 'speaking') {
+            html += `🎤 Speaking: ${item.q}</p>
+            <textarea id="simuladoAnswer" rows="3" style="width:100%;padding:12px;border-radius:16px;border:2px solid #dce3ec;"></textarea>
+            <button class="btn btn-primary" onclick="submitSimuladoAnswer()">✅ Enviar Resposta</button>`;
+        } else {
+            html += `👂 Listening: ${item.q}</p>
+            <input type="text" id="simuladoAnswer" placeholder="Digite sua resposta..." style="width:100%;padding:12px;border-radius:16px;border:2px solid #dce3ec;">
+            <button class="btn btn-primary" onclick="submitSimuladoAnswer()">✅ Enviar Resposta</button>`;
+        }
+        html += '</div>';
+        document.getElementById('simuladoContainer').innerHTML = html;
+    }
+    function submitSimuladoAnswer() {
+        const answer = document.getElementById('simuladoAnswer').value.trim();
+        if (!answer) { alert('Digite sua resposta.'); return; }
+        const item = simuladoData[simuladoIndex];
+        if (item.type === 'listening' && answer.toLowerCase() === item.a) simuladoScore++;
+        else if (item.type === 'speaking' && answer.length > 10) simuladoScore++;
+        simuladoIndex++;
+        nextSimuladoQuestion();
+    }
+    function finishSimulado() {
+        const total = simuladoData.length;
+        const pct = Math.round((simuladoScore / total) * 100);
+        const resultDiv = document.getElementById('simuladoResultado');
+        resultDiv.classList.remove('hidden');
+        resultDiv.innerHTML = `<h3>🏆 Resultado do Simulado</h3><p>Pontuação: ${simuladoScore}/${total} (${pct}%)</p><div class="badge" style="background:#1e7e6c20;">${pct >= 70 ? '✅ Parabéns! Você está no caminho para aprovação.' : '📖 Continue praticando, foco nas áreas de comunicação.'}</div>`;
+        document.getElementById('resultadoFinal').innerHTML = `📊 Simulado concluído: ${pct}% de acertos.`;
+        document.getElementById('section-resultado').classList.remove('hidden');
+        document.querySelector('#mainMenu button[data-section="resultado"]').click();
+    }
+
+    // Inicializa
+    window.onload = function() {
+        updateTimerDisplay();
+        generateSpeaking();
+        loadListening();
+    };
+</script>
+</body>
+</html>
